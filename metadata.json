@@ -1,0 +1,6 @@
+{
+  "name": "VoiceFirst",
+  "description": "Telugu-first voice-based business assistant for small shopkeepers with inventory, sales, and customer credit management.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
