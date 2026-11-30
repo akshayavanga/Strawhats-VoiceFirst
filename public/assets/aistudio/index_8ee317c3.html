@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceFirst - Telugu-first voice-based business assistant for small Indian shop owners.">
+  <title>VoiceFirst | వాయిస్‌ఫస్ట్ - వ్యాపార అసిస్టెంట్</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Font for clean Telugu and Latin typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Application Bar -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">VoiceFirst</h1>
+          <p class="brand-subtitle" data-i18n="app_tagline">చిరు వ్యాపారుల వాయిస్ అసిస్టెంట్</p>
+        </div>
+      </div>
+
+      <div class="header-center shop-badge">
+        <span class="shop-icon">🏪</span>
+        <div>
+          <strong class="shop-name" data-i18n="shop_name">శ్రీ లక్ష్మి కిరాణా & జనరల్ స్టోర్స్</strong>
+          <span class="shop-location" data-i18n="shop_location">విజయవాడ • లైవ్ కౌంటర్</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switch-container" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" id="btn-lang-te" data-lang="te" title="తెలుగులోకి మార్చండి">
+            <span class="lang-dot"></span> తెలుగు
+          </button>
+          <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en" title="Switch to English">
+            <span class="lang-dot"></span> English
+          </button>
+        </div>
+
+        <!-- Quick Voice Button in Header for Desktop -->
+        <button type="button" class="header-mic-btn" id="header-mic-trigger" aria-label="మాట్లాడండి (వాయిస్)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span class="header-mic-text" data-i18n="header_mic_label">మాట్లాడండి</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <!-- Desktop Sidebar / Navigation Menu -->
+      <aside class="sidebar-nav" aria-label="ప్రధాన నావిగేషన్">
+        <nav class="nav-menu">
+          <button type="button" class="nav-item active" data-tab="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span data-i18n="nav_dashboard">హోమ్ (డ్యాష్‌బోర్డ్)</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="sales">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <span data-i18n="nav_sales">అమ్మకాలు (సేల్స్)</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="customers">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span data-i18n="nav_customers">కస్టమర్లు & బాకీలు (ఉధార్)</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="inventory">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <span data-i18n="nav_inventory">సరుకులు & స్టాక్</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="reports">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span data-i18n="nav_reports">నివేదికలు (రిపోర్ట్స్)</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="quick-status-badge">
+            <span class="status-indicator"></span>
+            <span class="status-text" data-i18n="status_online">సిస్టమ్ సిద్ధంగా ఉంది</span>
+          </div>
+          <small class="version-tag">VoiceFirst v1.0 • Hackathon Prototype</small>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Views -->
+      <main class="content-view" id="main-content">
+
+        <!-- ============================================== -->
+        <!-- TAB 1: DASHBOARD (HOME) -->
+        <!-- ============================================== -->
+        <section id="tab-dashboard" class="tab-pane active" aria-labelledby="nav_dashboard">
+          <!-- Voice Hero Banner -->
+          <div class="voice-welcome-card">
+            <div class="welcome-text">
+              <div class="pill-badge" data-i18n="voice_first_badge">🎙️ వాయిస్ ఫస్ట్ అసిస్టెంట్</div>
+              <h2 data-i18n="welcome_heading">నమస్కారం! మైక్ నొక్కి మాట్లాడండి</h2>
+              <p data-i18n="welcome_subheading">టైపింగ్ అవసరం లేకుండా అమ్మకాలు, బాకీలు మరియు సరుకుల నిల్వలు సులభంగా నిర్వహించండి.</p>
+            </div>
+            <div class="welcome-action">
+              <button type="button" class="btn btn-voice-primary" id="dashboard-hero-mic-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+                <span data-i18n="voice_btn_speak">ఇప్పుడే మాట్లాడండి</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Metrics Cards -->
+          <div class="metrics-grid">
+            <!-- Card 1: Today's Sales -->
+            <article class="metric-card card-sales">
+              <div class="metric-header">
+                <div class="metric-icon-box sales-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+                <span class="metric-tag tag-success" data-i18n="card_sales_growth">+14% నిన్నటి కంటే</span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label" data-i18n="card_today_sales_title">ఈరోజు అమ్మకాలు</span>
+                <div class="metric-value" id="dash-sales-total">₹14,850</div>
+                <div class="metric-subtext">
+                  <span id="dash-sales-count" data-i18n="card_sales_count">మొత్తం 38 బిల్లులు</span> • 
+                  <span class="split-info" id="dash-sales-split">UPI: ₹8,650 | Cash: ₹6,200</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Pending Customer Credit (Udhaar) -->
+            <article class="metric-card card-udhaar">
+              <div class="metric-header">
+                <div class="metric-icon-box udhaar-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <line x1="19" y1="8" x2="19" y2="14"/>
+                    <line x1="22" y1="11" x2="16" y2="11"/>
+                  </svg>
+                </div>
+                <span class="metric-tag tag-warning" id="dash-udhaar-customers" data-i18n="card_udhaar_customers">14 మంది ఖాతాదారులు</span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label" data-i18n="card_total_udhaar_title">రావలసిన బాకీలు (ఉధార్)</span>
+                <div class="metric-value" id="dash-udhaar-total">₹8,420</div>
+                <div class="metric-subtext">
+                  <span id="dash-udhaar-urgent" data-i18n="card_udhaar_urgent">3 ఖాతాలు 15 రోజులు దాటాయి</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Available Stock & Low Stock Alerts -->
+            <article class="metric-card card-stock">
+              <div class="metric-header">
+                <div class="metric-icon-box stock-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  </svg>
+                </div>
+                <span class="metric-tag tag-danger" data-i18n="card_low_stock_tag">4 సరుకులు తక్కువగా ఉన్నాయి</span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label" data-i18n="card_stock_title">అందుబాటులో ఉన్న సరుకులు</span>
+                <div class="metric-value">142 <span class="unit-text" data-i18n="card_stock_unit">రకాలు</span></div>
+                <div class="metric-subtext">
+                  <span data-i18n="card_stock_warning">నూనె, కందిపప్పు స్టాక్ త్వరలో అయిపోతుంది</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Cash in Counter Drawer -->
+            <article class="metric-card card-cash">
+              <div class="metric-header">
+                <div class="metric-icon-box cash-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <circle cx="12" cy="12" r="2"/>
+                    <path d="M6 12h.01M18 12h.01"/>
+                  </svg>
+                </div>
+                <span class="metric-tag tag-neutral" data-i18n="card_cash_label">గల్లా పెట్టె</span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-label" data-i18n="card_cash_drawer_title">కౌంటర్ నగదు నిల్వ</span>
+                <div class="metric-value" id="dash-cash-drawer">₹6,200</div>
+                <div class="metric-subtext">
+                  <span data-i18n="card_cash_reconciled">సాయంత్రం లెక్కకు సిద్ధంగా ఉంది</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Action Buttons for Shopkeeper -->
+          <div class="section-container quick-actions-section">
+            <h3 class="section-title" data-i18n="quick_actions_title">త్వరిత చర్యలు (Quick Actions)</h3>
+            <div class="actions-grid">
+              <button type="button" class="action-card" id="btn-quick-sale">
+                <span class="action-emoji">⚡</span>
+                <strong data-i18n="action_new_sale">కొత్త అమ్మకం నమోదు</strong>
+                <span class="action-desc" data-i18n="action_new_sale_desc">నగదు లేదా UPI బిల్లు</span>
+              </button>
+              <button type="button" class="action-card" id="btn-quick-udhaar">
+                <span class="action-emoji">📝</span>
+                <strong data-i18n="action_record_udhaar">ఉధార్ ఖాతా నమోదు</strong>
+                <span class="action-desc" data-i18n="action_record_udhaar_desc">కస్టమర్ పేరు మీద రాయండి</span>
+              </button>
+              <button type="button" class="action-card" id="btn-quick-stock">
+                <span class="action-emoji">📦</span>
+                <strong data-i18n="action_check_stock">సరుకుల తనిఖీ</strong>
+                <span class="action-desc" data-i18n="action_check_stock_desc">తక్కువ ఉన్న సరుకుల లిస్ట్</span>
+              </button>
+              <button type="button" class="action-card" id="btn-quick-reminder">
+                <span class="action-emoji">📲</span>
+                <strong data-i18n="action_send_reminder">వాట్సాప్ బాకీ రిమైండర్</strong>
+                <span class="action-desc" data-i18n="action_send_reminder_desc">కస్టమర్లకు గుర్తుచేయండి</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Two Column Content: Recent Sales & Low Stock Alert -->
+          <div class="dashboard-columns">
+            <!-- Left: Recent Sales -->
+            <div class="column-card">
+              <div class="card-header-row">
+                <h3 class="card-title" data-i18n="recent_sales_title">ఇటీవలి అమ్మకాలు</h3>
+                <button type="button" class="link-btn" data-tab-target="sales" data-i18n="view_all">అన్నీ చూడండి →</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_time">సమయం</th>
+                      <th data-i18n="th_items">సరుకులు</th>
+                      <th data-i18n="th_type">రకం</th>
+                      <th class="text-right" data-i18n="th_amount">మొత్తం</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-sales-tbody">
+                    <!-- Populated dynamically via script.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Low Stock Alert Box -->
+            <div class="column-card">
+              <div class="card-header-row">
+                <h3 class="card-title alert-title" data-i18n="low_stock_title">⚠️ స్టాక్ హెచ్చరికలు</h3>
+                <button type="button" class="link-btn" data-tab-target="inventory" data-i18n="view_inventory">సరుకుల లిస్ట్ →</button>
+              </div>
+              <ul class="stock-alert-list" id="dashboard-low-stock-list">
+                <!-- Populated dynamically via script.js -->
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: SALES (అమ్మకాలు) -->
+        <!-- ============================================== -->
+        <section id="tab-sales" class="tab-pane" aria-labelledby="nav_sales">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="sales_view_title">అమ్మకాల వివరాలు</h2>
+              <p class="view-desc" data-i18n="sales_view_desc">ఈరోజు జరిగిన లావాదేవీలు మరియు చెల్లింపుల జాబితా</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-add-sale-manual">
+              <span>+</span> <span data-i18n="btn_record_sale">అమ్మకం రికార్డు చేయండి</span>
+            </button>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="sales-search-input" placeholder="సరుకు లేదా బిల్లు నెంబర్ వెతకండి..." data-i18n-placeholder="sales_search_ph">
+            </div>
+            <div class="chip-group" id="sales-filter-chips">
+              <button type="button" class="filter-chip active" data-filter="all" data-i18n="filter_all">అన్నీ (All)</button>
+              <button type="button" class="filter-chip" data-filter="upi">UPI / PhonePe</button>
+              <button type="button" class="filter-chip" data-filter="cash" data-i18n="filter_cash">నగదు (Cash)</button>
+              <button type="button" class="filter-chip" data-filter="udhaar" data-i18n="filter_udhaar">ఉధార్ (Credit)</button>
+            </div>
+          </div>
+
+          <!-- Sales Table -->
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table" id="sales-full-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_bill_id">బిల్లు నం.</th>
+                    <th data-i18n="th_time">సమయం</th>
+                    <th data-i18n="th_items">సరుకుల వివరాలు</th>
+                    <th data-i18n="th_payment_mode">చెల్లింపు విధానం</th>
+                    <th class="text-right" data-i18n="th_amount">మొత్తం</th>
+                    <th class="text-center" data-i18n="th_action">చర్య</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-full-tbody">
+                  <!-- Populated dynamically via script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 3: CUSTOMERS & UDHAAR (కస్టమర్లు & బాకీలు) -->
+        <!-- ============================================== -->
+        <section id="tab-customers" class="tab-pane" aria-labelledby="nav_customers">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="customers_view_title">కస్టమర్ బాకీల ఖాతా (ఉధార్ ఖాటా)</h2>
+              <p class="view-desc" data-i18n="customers_view_desc">కస్టమర్ వారీగా మిగిలిన బాకీలు మరియు చెల్లింపుల వివరాలు</p>
+            </div>
+            <div class="header-btns-group">
+              <button type="button" class="btn btn-primary" id="btn-open-register-customer">
+                <span>+</span> <span data-i18n="btn_register_customer">కొత్త కస్టమర్</span>
+              </button>
+              <button type="button" class="btn btn-warning" id="btn-add-customer-udhaar">
+                <span>+</span> <span data-i18n="btn_new_udhaar_entry">ఉధార్ నమోదు</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Udhaar Summary Strip -->
+          <div class="summary-banner">
+            <div class="summary-stat">
+              <span class="summary-label" data-i18n="summary_total_pending">మొత్తం బాకీ మొత్తం:</span>
+              <strong class="summary-number text-danger" id="summary-total-udhaar">₹8,420</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-label" data-i18n="summary_active_debtors">బాకీ ఉన్న కస్టమర్లు:</span>
+              <strong class="summary-number" id="summary-active-customers">14 మంది</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-label" data-i18n="summary_collected_today">ఈరోజు వసూలైనది:</span>
+              <strong class="summary-number text-success" id="summary-collected-today">₹1,500</strong>
+            </div>
+          </div>
+
+          <!-- Customer Search -->
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="customer-search-input" placeholder="కస్టమర్ పేరు లేదా ఫోన్ నెంబర్ వెతకండి..." data-i18n-placeholder="customer_search_ph">
+            </div>
+          </div>
+
+          <!-- Customer Cards Grid -->
+          <div class="customers-grid" id="customers-cards-container">
+            <!-- Populated dynamically via script.js -->
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 4: INVENTORY & STOCK (సరుకులు & స్టాక్) -->
+        <!-- ============================================== -->
+        <section id="tab-inventory" class="tab-pane" aria-labelledby="nav_inventory">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="inventory_view_title">సరుకుల నిల్వ (ఇన్వెంటరీ)</h2>
+              <p class="view-desc" data-i18n="inventory_view_desc">కిరాణా సరుకుల లభ్యత, ధరలు మరియు స్టాక్ స్థాయిలు</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-add-item-modal">
+              <span>+</span> <span data-i18n="btn_add_stock_item">కొత్త సరుకు చేర్చండి</span>
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="inventory-search-input" placeholder="సరుకు పేరు వెతకండి (ఉదా: బియ్యం, నూనె)..." data-i18n-placeholder="inventory_search_ph">
+            </div>
+            <div class="chip-group" id="inventory-filter-chips">
+              <button type="button" class="filter-chip active" data-category="all" data-i18n="filter_all_items">అన్నీ (All)</button>
+              <button type="button" class="filter-chip" data-category="pulses" data-i18n="filter_pulses">పప్పులు & ధాన్యాలు</button>
+              <button type="button" class="filter-chip" data-category="oils" data-i18n="filter_oils">నూనెలు & నెయ్యి</button>
+              <button type="button" class="filter-chip" data-category="daily" data-i18n="filter_daily">నిత్యావసరాలు</button>
+              <button type="button" class="filter-chip" data-category="low" data-i18n="filter_low_only">⚠️ తక్కువ ఉన్నవి మాత్రమే</button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table" id="inventory-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_item_name">సరుకు పేరు</th>
+                    <th data-i18n="th_category">వర్గం</th>
+                    <th data-i18n="th_available_qty">అందుబాటులో ఉన్న నిల్వ</th>
+                    <th data-i18n="th_unit_price">ధర (యూనిట్)</th>
+                    <th data-i18n="th_stock_status">స్థితి</th>
+                    <th class="text-center" data-i18n="th_action">చర్య</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody">
+                  <!-- Populated dynamically via script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 5: REPORTS & INSIGHTS (నివేదికలు) -->
+        <!-- ============================================== -->
+        <section id="tab-reports" class="tab-pane" aria-labelledby="nav_reports">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="reports_view_title">వ్యాపార నివేదికలు & గణాంకాలు</h2>
+              <p class="view-desc" data-i18n="reports_view_desc">లాభాలు, అమ్మకాల తీరు మరియు వసూళ్ల వివరాలు</p>
+            </div>
+            <div class="date-badge">
+              <span data-i18n="today_label">తేదీ:</span> <strong id="report-date-text">30 నవంబర్, 2026</strong>
+            </div>
+          </div>
+
+          <div class="reports-grid">
+            <!-- Weekly Sales Summary -->
+            <div class="card report-card">
+              <h3 class="card-title" data-i18n="weekly_sales_overview">ఈ వారపు అమ్మకాలు (వారం మొత్తం: ₹94,300)</h3>
+              <div class="chart-bars-container">
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 65%;"></div>
+                  <span class="bar-label" data-i18n="day_mon">సోమ</span>
+                  <span class="bar-val">₹12.4k</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 75%;"></div>
+                  <span class="bar-label" data-i18n="day_tue">మంగళ</span>
+                  <span class="bar-val">₹13.8k</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 60%;"></div>
+                  <span class="bar-label" data-i18n="day_wed">బుధ</span>
+                  <span class="bar-val">₹11.2k</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 85%;"></div>
+                  <span class="bar-label" data-i18n="day_thu">గురు</span>
+                  <span class="bar-val">₹15.1k</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 80%;"></div>
+                  <span class="bar-label" data-i18n="day_fri">శుక్ర</span>
+                  <span class="bar-val">₹14.5k</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 95%;"></div>
+                  <span class="bar-label" data-i18n="day_sat">శని</span>
+                  <span class="bar-val">₹17.2k</span>
+                </div>
+                <div class="bar-col active">
+                  <div class="bar-fill" style="height: 82%;"></div>
+                  <span class="bar-label" data-i18n="day_sun">ఆది (నేడు)</span>
+                  <span class="bar-val">₹14.8k</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Modes Distribution -->
+            <div class="card report-card">
+              <h3 class="card-title" data-i18n="payment_mode_dist">చెల్లింపు పద్ధతుల భాగస్వామ్యం</h3>
+              <div class="dist-list">
+                <div class="dist-item">
+                  <div class="dist-header">
+                    <span>UPI (PhonePe, GPay, Paytm)</span>
+                    <strong>58% (₹8,650)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-bar upi-bar" style="width: 58%;"></div></div>
+                </div>
+                <div class="dist-item">
+                  <div class="dist-header">
+                    <span data-i18n="cash_mode">నగదు (Cash)</span>
+                    <strong>32% (₹6,200)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-bar cash-bar" style="width: 32%;"></div></div>
+                </div>
+                <div class="dist-item">
+                  <div class="dist-header">
+                    <span data-i18n="udhaar_mode">ఉధార్ (Credit / బాకీ)</span>
+                    <strong>10% (₹1,450)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-bar udhaar-bar" style="width: 10%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Selling Items -->
+            <div class="card report-card full-width">
+              <h3 class="card-title" data-i18n="top_selling_title">అత్యధికంగా అమ్ముడైన సరుకులు (Top Sellers)</h3>
+              <div class="top-items-grid">
+                <div class="top-item-badge">
+                  <span class="rank">#1</span>
+                  <div>
+                    <strong data-i18n="item_sugar">చక్కెర (Sugar)</strong>
+                    <p>42 కేజీలు • ₹1,890</p>
+                  </div>
+                </div>
+                <div class="top-item-badge">
+                  <span class="rank">#2</span>
+                  <div>
+                    <strong data-i18n="item_toordal">కందిపప్పు (Toor Dal)</strong>
+                    <p>28 కేజీలు • ₹4,480</p>
+                  </div>
+                </div>
+                <div class="top-item-badge">
+                  <span class="rank">#3</span>
+                  <div>
+                    <strong data-i18n="item_sunflower">సన్‌ఫ్లవర్ నూనె (Oil)</strong>
+                    <p>22 ప్యాకెట్లు • ₹2,860</p>
+                  </div>
+                </div>
+                <div class="top-item-badge">
+                  <span class="rank">#4</span>
+                  <div>
+                    <strong data-i18n="item_rice">సోనా మసూరి బియ్యం (Rice)</strong>
+                    <p>3 బస్తాలు • ₹4,200</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" aria-label="మొబైల్ నావిగేషన్">
+      <button type="button" class="mobile-nav-item active" data-tab="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span data-i18n="nav_dashboard_short">హోమ్</span>
+      </button>
+
+      <button type="button" class="mobile-nav-item" data-tab="sales">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span data-i18n="nav_sales_short">అమ్మకాలు</span>
+      </button>
+
+      <!-- Central Floating Mobile Mic Trigger Spacer -->
+      <div class="mobile-mic-spacer"></div>
+
+      <button type="button" class="mobile-nav-item" data-tab="customers">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+        </svg>
+        <span data-i18n="nav_customers_short">బాకీలు</span>
+      </button>
+
+      <button type="button" class="mobile-nav-item" data-tab="inventory">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        <span data-i18n="nav_inventory_short">సరుకులు</span>
+      </button>
+    </nav>
+
+    <!-- Prominent Floating Center Microphone Button (Accessible Anywhere) -->
+    <div class="floating-mic-container">
+      <button type="button" class="floating-mic-btn" id="floating-mic-trigger" aria-label="వాయిస్ అసిస్టెంట్ తెరవండి (Voice Assistant)">
+        <div class="mic-pulse-ring"></div>
+        <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+      </button>
+      <span class="floating-mic-caption" data-i18n="floating_mic_label">వాయిస్</span>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- REALISTIC VOICE INTERACTION MODAL DIALOG -->
+    <!-- (No fake AI claim; Web Speech API tested with Telugu/English) -->
+    <!-- ============================================== -->
+    <div class="modal-backdrop" id="voice-modal" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title" hidden>
+      <div class="voice-modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">🎙️</span>
+            <div>
+              <h3 id="voice-modal-title" data-i18n="voice_modal_title">VoiceFirst వాయిస్ అసిస్టెంట్</h3>
+              <p class="modal-subtitle" id="voice-lang-indicator">భాష: తెలుగు (te-IN)</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-close-voice-modal" aria-label="మూసివేయి (Close)">✕</button>
+        </div>
+
+        <div class="voice-interaction-body">
+          <!-- Voice Error Banner (Shown when mic denied or unsupported) -->
+          <div class="voice-error-banner" id="voice-error-banner" hidden>
+            <div class="error-banner-icon">⚠️</div>
+            <div class="error-banner-content">
+              <strong id="voice-error-title" data-i18n="error_mic_title">మైక్రోఫోన్ అనుమతి అవసరం</strong>
+              <p id="voice-error-message" data-i18n="error_mic_body">బ్రౌజర్ అడ్రస్ బార్‌లో మైక్ ఐకాన్ నొక్కి 'Allow' చేయండి లేదా కింద ఉన్న మాన్యువల్ బాక్స్‌లో టైప్ చేయండి.</p>
+            </div>
+            <button type="button" class="btn-error-dismiss" id="btn-dismiss-error">✕</button>
+          </div>
+
+          <!-- Voice Visualizer & Status -->
+          <div class="voice-status-indicator" id="voice-visualizer">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+
+          <div class="status-message" id="voice-status-text" data-i18n="voice_status_ready">
+            మైక్ సిద్ధంగా ఉంది. కింద ఉన్న బటన్ నొక్కి మాట్లాడండి.
+          </div>
+
+          <!-- Real Speech-to-Text Live Transcript Box -->
+          <div class="transcript-box">
+            <div class="transcript-header">
+              <span class="transcript-tag" data-i18n="transcript_header">మీరు మాట్లాడిన మాటలు (Live Transcript):</span>
+              <span class="confidence-tag" id="speech-confidence-tag">Web Speech API</span>
+            </div>
+            <div class="transcript-text" id="voice-transcript-output" data-i18n="transcript_empty_hint">
+              (ఇక్కడ మీ మాటలు అక్షరాల రూపంలో కనిపిస్తాయి...)
+            </div>
+          </div>
+
+          <!-- Voice Mic Toggle Button inside Modal -->
+          <div class="modal-mic-toggle-wrap">
+            <button type="button" class="btn btn-mic-toggle" id="btn-toggle-recording">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span id="btn-toggle-recording-text" data-i18n="btn_start_listening">మైక్ ఆన్ చేయండి (Start)</span>
+            </button>
+          </div>
+
+          <!-- Manual Text Input Fallback (Requirement #4) -->
+          <div class="manual-fallback-wrap">
+            <label for="manual-command-input" class="manual-label" data-i18n="manual_input_label">⌨️ లేదా కమాండ్ టైప్ చేయండి (Manual Text Fallback):</label>
+            <div class="manual-input-row">
+              <input type="text" id="manual-command-input" placeholder="ఉదా: 5 కేజీల చక్కెర ₹220 నగదు" data-i18n-placeholder="manual_input_ph" autocomplete="off">
+              <button type="button" class="btn btn-primary" id="btn-parse-manual" data-i18n="btn_parse_cmd">ప్రాసెస్ చేయి</button>
+            </div>
+          </div>
+
+          <!-- Parsed Order / Sales Confirmation Card (Requirements #5, #6, #7) -->
+          <div class="parsed-confirmation-card" id="parsed-confirmation-card" hidden>
+            <div class="parsed-card-header">
+              <div class="parsed-title">
+                <span class="parsed-badge">⚡ <span data-i18n="parsed_order_badge">గుర్తించిన అమ్మకం (Detected Sale)</span></span>
+                <span class="parsed-subtitle" data-i18n="parsed_order_desc">వివరాలు సరిచూసి ఖరారు చేయండి:</span>
+              </div>
+              <button type="button" class="btn-icon-close" id="btn-dismiss-parsed" title="రద్దు చేయండి">✕</button>
+            </div>
+
+            <div class="parsed-fields-grid">
+              <div class="parsed-field">
+                <label for="parsed-product-input" data-i18n="label_product">సరుకు (Product):</label>
+                <input type="text" id="parsed-product-input" class="parsed-input" placeholder="ఉదా: చక్కెర (Sugar)">
+              </div>
+              <div class="parsed-field">
+                <label for="parsed-qty-input" data-i18n="label_quantity">పరిమాణం (Qty):</label>
+                <input type="text" id="parsed-qty-input" class="parsed-input" placeholder="ఉదా: 5 kg">
+              </div>
+              <div class="parsed-field">
+                <label for="parsed-amount-input" data-i18n="label_amount">మొత్తం (Amount ₹):</label>
+                <input type="number" id="parsed-amount-input" class="parsed-input" placeholder="220" min="1">
+              </div>
+              <div class="parsed-field">
+                <label for="parsed-payment-mode" data-i18n="label_payment_mode">చెల్లింపు (Payment):</label>
+                <select id="parsed-payment-mode" class="parsed-input">
+                  <option value="Cash" data-i18n="opt_cash">నగదు (Cash)</option>
+                  <option value="UPI">UPI / PhonePe</option>
+                  <option value="Udhaar" data-i18n="opt_udhaar">ఉధార్ (Credit)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="parsed-actions">
+              <button type="button" class="btn btn-secondary" id="btn-cancel-sale">
+                ✕ <span data-i18n="btn_cancel_sale">రద్దు చేయండి (Cancel)</span>
+              </button>
+              <button type="button" class="btn btn-success-confirm" id="btn-confirm-sale">
+                ✓ <span data-i18n="btn_confirm_sale">అమ్మకం ఖరారు చేయండి (Confirm Sale)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sample Voice Commands For Shopkeeper Guidance -->
+          <div class="voice-suggestions-box">
+            <div class="suggestions-title" data-i18n="suggestions_title">💡 ఉదాహరణ మాటలు (Try saying):</div>
+            <div class="sample-chips" id="sample-chips-container">
+              <button type="button" class="sample-chip" data-sample="రాము గారికి ₹200 కందిపప్పు ఉధార్ రాసుకో">
+                "రాము గారికి ₹200 కందిపప్పు ఉధార్ రాసుకో"
+              </button>
+              <button type="button" class="sample-chip" data-sample="5 కేజీల చక్కెర అమ్మకం ₹220 నగదు">
+                "5 కేజీల చక్కెర అమ్మకం ₹220 నగదు"
+              </button>
+              <button type="button" class="sample-chip" data-sample="రమేష్ బాకీ ఎంత ఉంది?">
+                "రమేష్ బాకీ ఎంత ఉంది?"
+              </button>
+            </div>
+          </div>
+
+          <!-- Architecture & Transparency Note (Hackathon Ready) -->
+          <div class="honesty-banner">
+            <strong>ℹ️ <span data-i18n="honesty_title">డెవలప్‌మెంట్ స్థితి:</span></strong>
+            <p data-i18n="honesty_body">
+              ఈ దశలో బ్రౌజర్ యొక్క సహజమైన Web Speech API (te-IN & en-IN) ద్వారా మాటలను నేరుగా రికార్డ్ చేసి టెక్స్ట్‌గా మారుస్తున్నాము. గుర్తించిన సరుకు, పరిమాణం మరియు మొత్తాన్ని సరిచూసి 'అమ్మకం ఖరారు చేయండి' నొక్కడం ద్వారా సేవ్ చేయవచ్చు.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-clear-transcript" data-i18n="btn_clear">క్లియర్ చేయండి</button>
+          <button type="button" class="btn btn-primary" id="btn-simulate-command" data-i18n="btn_test_action">కమాండ్ పరీక్షించు</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- CUSTOMER REGISTRATION & UDHAAR CREDIT MODAL -->
+    <!-- ============================================== -->
+    <div class="modal-backdrop" id="customer-modal" role="dialog" aria-modal="true" aria-labelledby="cust-modal-title" hidden>
+      <div class="voice-modal-content form-modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">👥</span>
+            <div>
+              <h3 id="cust-modal-title" data-i18n="modal_cust_title">కస్టమర్ & ఉధార్ నిర్వహణ</h3>
+              <p class="modal-subtitle" data-i18n="modal_cust_subtitle">నమోదు మరియు బాకీ లెక్కలు</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-close-customer-modal" aria-label="మూసివేయి">✕</button>
+        </div>
+
+        <!-- Modal Tab Switcher: Register New Customer vs Record Udhaar -->
+        <div class="modal-tabs-header">
+          <button type="button" class="modal-tab-btn active" id="tab-btn-new-cust" data-i18n="tab_new_customer">
+            + కొత్త కస్టమర్ నమోదు
+          </button>
+          <button type="button" class="modal-tab-btn" id="tab-btn-new-udhaar" data-i18n="tab_add_udhaar">
+            📝 ఉధార్ నమోదు చేయండి
+          </button>
+        </div>
+
+        <div class="modal-form-body">
+          <!-- Form 1: Register Customer (Requirement #1) -->
+          <form id="form-register-customer" class="mgmt-form">
+            <div class="form-group">
+              <label for="reg-cust-name" data-i18n="form_label_cust_name">కస్టమర్ పేరు (Customer Name) *</label>
+              <input type="text" id="reg-cust-name" required placeholder="ఉదా: రమేష్ నాయుడు (Ramesh)" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-cust-phone" data-i18n="form_label_cust_phone">ఫోన్ నెంబర్ (Mobile Number) *</label>
+              <input type="tel" id="reg-cust-phone" required placeholder="ఉదా: 98480 12345" pattern="[0-9\s-]{10,14}" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="reg-cust-initial-due" data-i18n="form_label_initial_due">పాత బాకీ ఉంటే మొత్తం (Initial Credit ₹ - Optional)</label>
+              <input type="number" id="reg-cust-initial-due" min="0" placeholder="0">
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" class="btn btn-secondary" id="btn-cancel-reg-cust" data-i18n="btn_cancel">రద్దు చేయండి</button>
+              <button type="submit" class="btn btn-primary" data-i18n="btn_save_customer">✓ కస్టమర్ చేర్చండి (Save)</button>
+            </div>
+          </form>
+
+          <!-- Form 2: Record Udhaar for Existing Customer (Requirement #2 & #3) -->
+          <form id="form-add-udhaar" class="mgmt-form" hidden>
+            <div class="form-group">
+              <label for="udhaar-select-customer" data-i18n="form_label_select_cust">కస్టమర్‌ను ఎంచుకోండి (Select Customer) *</label>
+              <select id="udhaar-select-customer" required>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="udhaar-amount" data-i18n="form_label_udhaar_amt">ఉధార్ మొత్తం (Amount ₹) *</label>
+                <input type="number" id="udhaar-amount" required min="1" placeholder="ఉదా: 350">
+              </div>
+              <div class="form-group flex-1">
+                <label for="udhaar-date" data-i18n="form_label_date">తేదీ (Date) *</label>
+                <input type="date" id="udhaar-date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="udhaar-items-desc" data-i18n="form_label_items_desc">తీసుకున్న సరుకులు / వివరాలు (Items / Note)</label>
+              <input type="text" id="udhaar-items-desc" placeholder="ఉదా: 2kg కందిపప్పు, 1L నూనె" autocomplete="off">
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" class="btn btn-secondary" id="btn-cancel-add-udhaar" data-i18n="btn_cancel">రద్దు చేయండి</button>
+              <button type="submit" class="btn btn-warning" data-i18n="btn_save_udhaar">✓ ఉధార్ రికార్డు చేయండి</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- RECORD REPAYMENT (బాకీ వసూలు) MODAL (Req #4 & #5) -->
+    <!-- ============================================== -->
+    <div class="modal-backdrop" id="repayment-modal" role="dialog" aria-modal="true" aria-labelledby="repay-modal-title" hidden>
+      <div class="voice-modal-content form-modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">💰</span>
+            <div>
+              <h3 id="repay-modal-title" data-i18n="modal_repay_title">బాకీ చెల్లింపు నమోదు</h3>
+              <p class="modal-subtitle" id="repay-customer-header">కస్టమర్ చెల్లింపు రికార్డు</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-close-repayment-modal" aria-label="మూసివేయి">✕</button>
+        </div>
+
+        <div class="modal-form-body">
+          <!-- Customer Details Strip -->
+          <div class="repay-customer-summary">
+            <div class="repay-cust-meta">
+              <strong id="repay-cust-name-disp">కస్టమర్ పేరు</strong>
+              <span id="repay-cust-phone-disp">📞 98480 12345</span>
+            </div>
+            <div class="repay-due-box">
+              <span data-i18n="label_current_due">మొత్తం మిగిలిన బాకీ:</span>
+              <strong class="text-danger" id="repay-cust-due-disp">₹0</strong>
+            </div>
+          </div>
+
+          <form id="form-record-repayment" class="mgmt-form">
+            <input type="hidden" id="repay-cust-id">
+
+            <div class="form-group">
+              <div class="label-with-quick-action">
+                <label for="repay-amount" data-i18n="form_label_repay_amt">చెల్లించిన మొత్తం (Repayment Amount ₹) *</label>
+                <button type="button" class="quick-full-pay-btn" id="btn-pay-full-amount" data-i18n="btn_pay_full">
+                  పూర్తి బాకీ (Pay Full Due)
+                </button>
+              </div>
+              <input type="number" id="repay-amount" required min="1" placeholder="ఎంత చెల్లించారు?">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="repay-payment-mode" data-i18n="th_payment_mode">చెల్లింపు విధానం</label>
+                <select id="repay-payment-mode">
+                  <option value="Cash" data-i18n="opt_cash">నగదు (Cash)</option>
+                  <option value="UPI">UPI / PhonePe / GPay</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="repay-date" data-i18n="form_label_date">తేదీ (Date) *</label>
+                <input type="date" id="repay-date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="repay-note" data-i18n="form_label_note">గమనిక (Note - Optional)</label>
+              <input type="text" id="repay-note" placeholder="ఉదా: సగం బాకీ చెల్లించారు" autocomplete="off">
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" class="btn btn-secondary" id="btn-cancel-repayment" data-i18n="btn_cancel">రద్దు చేయండి</button>
+              <button type="submit" class="btn btn-success-confirm" data-i18n="btn_save_payment">✓ చెల్లింపును నమోదు చేయండి</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- CUSTOMER TRANSACTION HISTORY LEDGER MODAL -->
+    <!-- ============================================== -->
+    <div class="modal-backdrop" id="customer-history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title" hidden>
+      <div class="voice-modal-content form-modal-content ledger-modal">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">📖</span>
+            <div>
+              <h3 id="history-modal-title" data-i18n="modal_history_title">కస్టమర్ ఖాతా వివరాలు (Khata History)</h3>
+              <p class="modal-subtitle" id="history-cust-title">లావాదేవీల పూర్తి వివరాలు</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-close-history-modal" aria-label="మూసివేయి">✕</button>
+        </div>
+
+        <div class="modal-form-body">
+          <div class="history-balance-strip">
+            <div>
+              <span data-i18n="summary_total_pending">ప్రస్తుత బాకీ:</span>
+              <strong class="text-danger" id="history-current-balance">₹0</strong>
+            </div>
+            <div id="history-cust-phone-badge">📞 -</div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="customer-history-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">తేదీ</th>
+                  <th data-i18n="th_type">రకం</th>
+                  <th data-i18n="th_items">వివరాలు</th>
+                  <th class="text-right" data-i18n="th_amount">మొత్తం</th>
+                </tr>
+              </thead>
+              <tbody id="customer-history-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-close-history-footer" data-i18n="btn_close">మూసివేయి</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
